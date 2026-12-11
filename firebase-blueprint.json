@@ -1,0 +1,590 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Member academy profile, email link, authUid, rank, membership tier, approval status, and section permissions.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authUid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 250000 },
+        "stripeCustomerId": { "type": "string", "maxLength": 80 },
+        "trialStartDate": { "type": "string", "maxLength": 50 },
+        "trialEndDate": { "type": "string", "maxLength": 50 },
+        "role": { "type": "string", "enum": ["member", "coach", "admin", "guardian"] },
+        "membershipType": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "membershipTier": { "type": "string", "maxLength": 80 },
+        "belt": { "type": "string", "enum": ["White", "Grey", "Yellow", "Orange", "Green", "Blue", "Purple", "Brown", "Black"] },
+        "beltRank": { "type": "string", "maxLength": 40 },
+        "stripes": { "type": "integer" },
+        "academy": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "attendanceCount": { "type": "integer" },
+        "joinedDate": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "hasSignedWaiver": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "pending_approval", "suspended"] },
+        "permissions": { "type": "object" },
+        "allowedMenus": { "type": "array" },
+        "firstName": { "type": "string", "maxLength": 60 },
+        "lastName": { "type": "string", "maxLength": 60 },
+        "dateOfBirth": { "type": "string", "maxLength": 50 },
+        "beltPromotionDate": { "type": "string", "maxLength": 50 },
+        "coachNotes": { "type": "array" },
+        "techniqueProgress": { "type": "object" },
+        "streetNumber": { "type": "string", "maxLength": 30 },
+        "streetName": { "type": "string", "maxLength": 100 },
+        "city": { "type": "string", "maxLength": 60 },
+        "state": { "type": "string", "maxLength": 60 },
+        "zipCode": { "type": "string", "maxLength": 20 },
+        "emergencyContact": { "type": "object" },
+        "onboarded": { "type": "boolean" },
+        "accountType": { "type": "string", "enum": ["trial", "guardian"] },
+        "guardianIds": { "type": "array" },
+        "managedAthleteIds": { "type": "array" },
+        "dependents": { "type": "array" },
+        "customMembershipRate": { "type": "number" },
+        "purchasedMembershipRate": { "type": "number" },
+        "membershipBillingLabel": { "type": "string", "maxLength": 80 },
+        "membershipBillingStartDate": { "type": "string", "maxLength": 40 },
+        "customAutoPay": { "type": "boolean" },
+        "membershipStripePriceId": { "type": "string", "maxLength": 120 },
+        "stripeSubscriptionId": { "type": "string", "maxLength": 120 },
+        "lastStripeSessionId": { "type": "string", "maxLength": 160 },
+        "kioskCodeHash": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "ziteUserId": { "type": "string", "maxLength": 128 },
+        "accountStatus": { "type": "string", "maxLength": 40 },
+        "externalAccessEnabled": { "type": "boolean" },
+        "ziteCreatedAt": { "type": "string", "maxLength": 60 },
+        "lastLoginAt": { "type": "string", "maxLength": 60 },
+        "familySpot": { "type": "string", "maxLength": 80 },
+        "familyAgeGroup": { "type": "string", "enum": ["adult", "youth"] },
+        "familyPriceNotice": { "type": "string", "maxLength": 300 },
+        "familyPreviousRate": { "type": "number" },
+        "familyNextRate": { "type": "number" },
+        "familyNoticeUpdatedAt": { "type": "string", "maxLength": 50 },
+        "accessExpiresAt": { "type": "string", "maxLength": 50 },
+        "customSaleAccess": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "role",
+        "membershipType",
+        "belt",
+        "academy",
+        "attendanceCount",
+        "joinedDate",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document storing member email and phone number.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "CurriculumRequirement": {
+      "title": "CurriculumRequirement",
+      "description": "Belt promotion curriculum requirement saved in the Promotion Guild backend data sheet.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "belt": { "type": "string", "enum": ["White", "Grey", "Yellow", "Orange", "Green", "Blue", "Purple", "Brown", "Black"] },
+        "stripe": { "type": "string", "maxLength": 40 },
+        "targetClasses": { "type": "integer" },
+        "requirement": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "category": { "type": "string", "enum": ["Technique", "Sparring", "Attendance", "Mindset"] },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "belt", "requirement", "category", "completed", "createdAt", "updatedAt"]
+    },
+    "Technique": {
+      "title": "Technique",
+      "description": "Video library and technique breakdown saved in the Video Library data sheet.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "enum": ["Submissions", "Guard Passes", "Sweeps", "Takedowns", "Escapes", "Controls", "Defense"] },
+        "beltLevel": { "type": "string", "enum": ["White", "Grey", "Yellow", "Orange", "Green", "Blue", "Purple", "Brown", "Black"] },
+        "curriculumLevel": { "type": "string", "enum": ["Fundamentals", "Master Class 1", "Master Class 2", "Master Class 3", "Master Class 4"] },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "keyDetails": { "type": "array" },
+        "videoDuration": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "beltLevel", "curriculumLevel", "description", "keyDetails", "videoDuration", "createdAt", "updatedAt"]
+    },
+    "ClassSession": {
+      "title": "ClassSession",
+      "description": "Scheduled mat session stored in the Classes & Attendance data sheet.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "type": { "type": "string", "enum": ["Gi", "No-Gi", "Mixed", "Private Session", "Open Mat", "Wrestling", "Fundamentals"] },
+        "time": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "day": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "instructor": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mats": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "capacity": { "type": "integer" },
+        "bookedCount": { "type": "integer" },
+        "price": { "type": "number" },
+        "googleEventId": { "type": "string", "maxLength": 200 },
+        "curriculumProgramId": { "type": "string", "maxLength": 128 },
+        "techniqueId": { "type": "string", "maxLength": 128 },
+        "techniqueTitle": { "type": "string", "maxLength": 200 },
+        "curriculumProgramId2": { "type": "string", "maxLength": 128 },
+        "techniqueId2": { "type": "string", "maxLength": 128 },
+        "techniqueTitle2": { "type": "string", "maxLength": 200 },
+        "classDate": { "type": "string", "maxLength": 40 },
+        "bookedUserIds": { "type": "array" },
+        "attendanceByDate": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "type", "time", "day", "instructor", "mats", "capacity", "bookedCount", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Immutable class attendance record written on QR or kiosk check-in with member ID, class ID, date, and server timestamp.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "memberName": { "type": "string", "maxLength": 120 },
+        "classTitle": { "type": "string", "maxLength": 160 },
+        "source": { "type": "string", "enum": ["kiosk", "qr", "admin"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "memberId", "classId", "date", "timestamp"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Academy news item stored in the News data sheet.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "date": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "author": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "priority": { "type": "string", "enum": ["normal", "urgent"] },
+        "imageUrls": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "date", "author", "content", "priority", "createdAt", "updatedAt"]
+    },
+    "WaiverDocument": {
+      "title": "WaiverDocument",
+      "description": "Digital liability waiver document stored in the Waivers data sheet.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "effectiveDate": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 25000 },
+        "targetAudience": { "type": "string", "enum": ["All Members", "New Students", "Tournament Competitors"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "order": { "type": "integer" },
+        "logoUrl": { "type": "string", "maxLength": 250000 },
+        "intro": { "type": "string", "maxLength": 2000 },
+        "isActive": { "type": "boolean" },
+        "isArchived": { "type": "boolean" },
+        "requiredOnLogin": { "type": "boolean" },
+        "requireGuardianIfMinor": { "type": "boolean" },
+        "blocks": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "version", "effectiveDate", "content", "targetAudience", "createdBy", "createdAt", "updatedAt"]
+    },
+    "WaiverSignature": {
+      "title": "WaiverSignature",
+      "description": "Immutable member signature record linked to a WaiverDocument with form data, signature image, and exact timestamp.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "waiverId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "waiverTitle": { "type": "string", "maxLength": 200 },
+        "waiverVersion": { "type": "string", "maxLength": 30 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "userEmail": { "type": "string", "maxLength": 254 },
+        "signedDate": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "signedAtIso": { "type": "string", "maxLength": 60 },
+        "signatureText": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "signatureImageDataUrl": { "type": "string", "maxLength": 200000 },
+        "guardianSignatureText": { "type": "string", "maxLength": 200 },
+        "formValues": { "type": "object" },
+        "checkedItemIds": { "type": "array" },
+        "initialsByBlockId": { "type": "object" },
+        "signerFor": { "type": "string", "enum": ["Myself", "My Child/Children"] },
+        "signedByUid": { "type": "string", "maxLength": 128 },
+        "guardianIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "waiverId", "userId", "userName", "signedDate", "signatureText", "createdAt"]
+    },
+    "MembershipTierConfig": {
+      "title": "MembershipTierConfig",
+      "description": "Membership tier pricing, multi-frequency Stripe options, and default section permissions in the Memberships data sheet.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "monthlyTuition": { "type": "number" },
+        "color": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "defaultPermissions": { "type": "object" },
+        "allowedMenus": { "type": "array" },
+        "pricingOptions": { "type": "array" },
+        "storeCategories": { "type": "array" },
+        "stripeProductId": { "type": "string", "maxLength": 120 },
+        "stripePriceId": { "type": "string", "maxLength": 120 },
+        "isAvailableInStore": { "type": "boolean" },
+        "syncedFromStripe": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "type", "monthlyTuition", "color", "defaultPermissions", "updatedAt"]
+    },
+    "GearItem": {
+      "title": "GearItem",
+      "description": "Academy gear catalog product with editable colors, sizes, variantOptions, imageUrl, and Stripe product/price IDs.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["Gi / Kimono", "Rashguard", "Shorts", "Spats", "Accessories"] },
+        "description": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "price": { "type": "number" },
+        "stock": { "type": "integer" },
+        "colors": { "type": "array" },
+        "sizes": { "type": "array" },
+        "variantOptions": { "type": "array" },
+        "stripeProductId": { "type": "string", "maxLength": 120 },
+        "stripePriceId": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "price", "stock", "stripePriceId", "createdAt", "updatedAt"]
+    },
+    "TrainingLog": {
+      "title": "TrainingLog",
+      "description": "Member sparring journal entry owned by userId.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "date": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "partner": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "roundCount": { "type": "integer" },
+        "submissionsGot": { "type": "integer" },
+        "submissionsGiven": { "type": "integer" },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "focusArea": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "date", "partner", "roundCount", "submissionsGot", "submissionsGiven", "notes", "focusArea", "createdAt", "updatedAt"]
+    },
+    "StripeTransaction": {
+      "title": "StripeTransaction",
+      "description": "Academy payment or gear order record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "type": { "type": "string", "enum": ["Membership", "Gear Sale", "Day Pass", "Uncategorized", "Refund"] },
+        "amount": { "type": "number" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "date": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Succeeded", "Pending", "Refunded"] },
+        "itemDetails": { "type": "string", "maxLength": 300 },
+        "selectedColor": { "type": "string", "maxLength": 40 },
+        "selectedSize": { "type": "string", "maxLength": 40 },
+        "frequencyLabel": { "type": "string", "maxLength": 80 },
+        "stripeSessionId": { "type": "string", "maxLength": 160 },
+        "coveredUserIds": { "type": "array" },
+        "coveredMemberNames": { "type": "array" },
+        "isFamilyPurchase": { "type": "boolean" },
+        "familyAssignments": { "type": "array" },
+        "customSaleDuration": { "type": "string", "maxLength": 80 },
+        "customSaleExpiryDate": { "type": "string", "maxLength": 50 },
+        "isCustomSale": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "amount", "customerName", "date", "status", "createdAt"]
+    },
+    "BeltProgress": {
+      "title": "BeltProgress",
+      "description": "Per-user belt requirement completion record.",
+      "type": "object",
+      "properties": {
+        "reqId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "completed": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reqId", "completed", "updatedAt"]
+    },
+    "ClassBooking": {
+      "title": "ClassBooking",
+      "description": "Per-user class reservation state.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "booked": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "booked", "updatedAt"]
+    },
+    "PortalConfig": {
+      "title": "PortalConfig",
+      "description": "Public academy branding, menu layout, dashboard banner, academy contact info, and customizable login screen copy/logo.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["config"] },
+        "menuLogoUrl": { "type": "string", "maxLength": 250000 },
+        "dashboardBanner": { "type": "object" },
+        "menuConfig": { "type": "object" },
+        "loginScreen": { "type": "object" },
+        "academyContact": { "type": "object" },
+        "kioskConfig": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "menuLogoUrl", "dashboardBanner", "menuConfig", "loginScreen", "updatedAt"]
+    },
+    "PortalIntegrations": {
+      "title": "PortalIntegrations",
+      "description": "Admin-only portal integration settings and module visibility toggles.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["integrations"] },
+        "stripePublishableKey": { "type": "string", "maxLength": 200 },
+        "gmailAddress": { "type": "string", "maxLength": 254 },
+        "googleCalendarId": { "type": "string", "maxLength": 254 },
+        "googleCalendarSummary": { "type": "string", "maxLength": 200 },
+        "visibleToAthletes": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "stripePublishableKey", "gmailAddress", "visibleToAthletes", "updatedAt"]
+    },
+    "VideoProgram": {
+      "title": "VideoProgram",
+      "description": "Top-level Video Library program/category (e.g., Fundamental Combatives, Master Class 1-4).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "order": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "order", "createdAt", "updatedAt"]
+    },
+    "VideoCategoryItem": {
+      "title": "VideoCategoryItem",
+      "description": "Sub-category inside a Video Library program (e.g., Mount Escapes, Guard).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "programId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "order": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "programId", "name", "order", "createdAt", "updatedAt"]
+    },
+    "VideoTechniqueItem": {
+      "title": "VideoTechniqueItem",
+      "description": "Technique entry inside a Video Library sub-category (e.g., Trap and Roll).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "programId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "order": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "programId", "categoryId", "name", "order", "createdAt", "updatedAt"]
+    },
+    "VideoEntry": {
+      "title": "VideoEntry",
+      "description": "Instructional video linked to a Video Library technique with membership access restrictions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "programId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "techniqueId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "techniqueName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "videoUrl": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced", "All Levels"] },
+        "beltSection": { "type": "string", "enum": ["All belts", "White belt", "Blue belt", "Purple belt", "Brown belt", "Black belt"] },
+        "description": { "type": "string", "maxLength": 1500 },
+        "allowedMemberships": { "type": "array" },
+        "order": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "programId", "categoryId", "techniqueId", "techniqueName", "title", "videoUrl", "level", "beltSection", "order", "createdAt", "updatedAt"]
+    },
+    "CurriculumProgram": {
+      "title": "CurriculumProgram",
+      "description": "Curriculum program document holding ordered categories and lessons.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "beltLevel": { "type": "string", "enum": ["White", "Grey", "Yellow", "Orange", "Green", "Blue", "Purple", "Brown", "Black"] },
+        "description": { "type": "string", "maxLength": 500 },
+        "order": { "type": "integer" },
+        "categories": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "beltLevel", "order", "categories", "createdAt", "updatedAt"]
+    },
+    "BroadcastEmail": {
+      "title": "BroadcastEmail",
+      "description": "Admin-only broadcast email log and delivery outcomes (contains zero member email addresses).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 12000 },
+        "bodyHtml": { "type": "string", "maxLength": 25000 },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "filterSummary": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "membershipFilter": { "type": "string", "maxLength": 100 },
+        "statusFilter": { "type": "string", "maxLength": 60 },
+        "roleFilter": { "type": "string", "maxLength": 60 },
+        "recipientCount": { "type": "integer" },
+        "sentCount": { "type": "integer" },
+        "failedCount": { "type": "integer" },
+        "recipients": { "type": "array" },
+        "sentByUid": { "type": "string", "maxLength": 128 },
+        "sentAtIso": { "type": "string", "maxLength": 50 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "subject", "body", "filterSummary", "recipientCount", "sentCount", "failedCount", "recipients", "sentAtIso", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Academy member profile and RBAC permissions (isolated from PII)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Member private PII (email, phone), strictly readable/writable only by owner or admin."
+    },
+    "/users/{userId}/beltProgress/{reqId}": {
+      "schema": { "$ref": "#/entities/BeltProgress" },
+      "description": "Member personal belt curriculum completion status."
+    },
+    "/users/{userId}/bookings/{classId}": {
+      "schema": { "$ref": "#/entities/ClassBooking" },
+      "description": "Member booked class reservations."
+    },
+    "/curriculumRequirements/{reqId}": {
+      "schema": { "$ref": "#/entities/CurriculumRequirement" },
+      "description": "Curriculum requirements backend data sheet."
+    },
+    "/techniques/{techId}": {
+      "schema": { "$ref": "#/entities/Technique" },
+      "description": "Technique and video library backend data sheet."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/ClassSession" },
+      "description": "Class schedule and attendance backend data sheet."
+    },
+    "/attendanceRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Per-session class attendance check-in records keyed to prevent duplicate check-ins."
+    },
+    "/announcements/{annId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Academy news backend data sheet."
+    },
+    "/waivers/{waiverId}": {
+      "schema": { "$ref": "#/entities/WaiverDocument" },
+      "description": "Digital waivers backend data sheet."
+    },
+    "/waiverSignatures/{sigId}": {
+      "schema": { "$ref": "#/entities/WaiverSignature" },
+      "description": "Signed waiver records."
+    },
+    "/membershipConfigs/{tierId}": {
+      "schema": { "$ref": "#/entities/MembershipTierConfig" },
+      "description": "Membership tiers and pricing backend data sheet."
+    },
+    "/gearItems/{itemId}": {
+      "schema": { "$ref": "#/entities/GearItem" },
+      "description": "Gear store inventory backend data sheet."
+    },
+    "/trainingLogs/{logId}": {
+      "schema": { "$ref": "#/entities/TrainingLog" },
+      "description": "Member sparring and training log records."
+    },
+    "/transactions/{txnId}": {
+      "schema": { "$ref": "#/entities/StripeTransaction" },
+      "description": "Academy finance and gear order records."
+    },
+    "/portalSettings/{docId}": {
+      "schema": { "$ref": "#/entities/PortalConfig" },
+      "description": "Public portal branding, menu order, banner, and login screen customization (docId='config') plus admin-only integrations (docId='integrations')."
+    },
+    "/videoPrograms/{programId}": {
+      "schema": { "$ref": "#/entities/VideoProgram" },
+      "description": "Hierarchical Video Library top-level programs/categories."
+    },
+    "/videoCategories/{categoryId}": {
+      "schema": { "$ref": "#/entities/VideoCategoryItem" },
+      "description": "Sub-categories within each Video Library program."
+    },
+    "/videoTechniques/{techniqueId}": {
+      "schema": { "$ref": "#/entities/VideoTechniqueItem" },
+      "description": "Techniques grouped under each Video Library sub-category."
+    },
+    "/videoItems/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoEntry" },
+      "description": "Individual video links with skill level, belt rank, and membership access restrictions."
+    },
+    "/curriculumPrograms/{programId}": {
+      "schema": { "$ref": "#/entities/CurriculumProgram" },
+      "description": "Structured curriculum programs containing categories and lessons."
+    },
+    "/broadcastEmails/{broadcastId}": {
+      "schema": { "$ref": "#/entities/BroadcastEmail" },
+      "description": "Admin-only email broadcast archive storing non-PII delivery status per member."
+    }
+  }
+}
