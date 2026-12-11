@@ -1,0 +1,30 @@
+{
+  "buildCommand": "vite build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/stripe/:action",
+      "destination": "/api/stripe?action=:action"
+    },
+    {
+      "source": "/api/messages/:action",
+      "destination": "/api/messages?action=:action"
+    },
+    {
+      "source": "/api/ai/:action",
+      "destination": "/api/ai?action=:action"
+    },
+    {
+      "source": "/api/pwa/:action",
+      "destination": "/api/pwa?action=:action"
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "destination": "/api/pwa?action=manifest"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
