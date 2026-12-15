@@ -326,7 +326,7 @@ export const FamilyView: React.FC<FamilyViewProps> = ({
 
   return (
     <div className="space-y-6 pb-12">
-      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="wtx-hero bg-zinc-900 border border-zinc-800 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-xl bg-red-600/15 border border-red-600/30 flex items-center justify-center text-red-500 shrink-0">
             <HeartHandshake className="w-6 h-6" />
@@ -2532,7 +2532,7 @@ export const GearStoreView: React.FC<{
       {!storeCheckoutState && !posCheckoutState && (
         <>
           {/* Header + Admin Point of Sale + Unified Cart Button */}
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="wtx-hero bg-zinc-900 border border-zinc-800 rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-red-600/15 border border-red-600/30 flex items-center justify-center text-red-500 shrink-0">
                 <ShoppingBag className="w-5 h-5" />
