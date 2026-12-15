@@ -181,7 +181,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
   return (
     <div className={`space-y-6 ${isModal ? 'p-1' : 'pb-16'}`}>
       {/* Header bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="wtx-hero flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-wide text-white">
             {isModal ? `Curriculum — ${activeAthlete.name}` : 'Curriculum'}
@@ -329,7 +329,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                           setSelectedProgramId(prog.id);
                           setSelectedCategoryId('all');
                         }}
-                        className="bg-zinc-900 border border-zinc-800 hover:border-red-600/50 rounded-2xl p-5 cursor-pointer transition-all duration-200 group shadow-sm hover:shadow-lg flex flex-col justify-between gap-4"
+                        className="wtx-feature-card bg-zinc-900 border border-zinc-800 hover:border-red-600/50 rounded-2xl p-5 cursor-pointer transition-all duration-200 group shadow-sm hover:shadow-lg flex flex-col justify-between gap-4"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="w-10 h-10 rounded-xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
@@ -446,7 +446,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
               return (
                 <div
                   key={item.lesson.id}
-                  className="bg-zinc-900/90 hover:bg-zinc-900 border border-zinc-800/80 rounded-xl px-4 py-3 flex items-center justify-between gap-4 transition-all group"
+                  className="wtx-lesson bg-zinc-900/90 hover:bg-zinc-900 border border-zinc-800/80 rounded-xl px-4 py-3 flex items-center justify-between gap-4 transition-all group"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div className="w-7 h-7 rounded-full bg-black border border-zinc-700 flex items-center justify-center font-black text-xs text-white shrink-0 font-mono">
