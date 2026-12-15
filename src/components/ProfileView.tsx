@@ -112,13 +112,16 @@ const BeltBar: React.FC<{ belt: string; stripes: number }> = ({ belt, stripes })
     Black: { bg: 'bg-zinc-950', sleeve: 'bg-red-600', border: 'border-zinc-800' },
   };
   const theme = beltTheme[belt] || beltTheme.White;
+  const colors: Record<string,string> = { White:"#f5f5f5", Grey:"#8a939e", Yellow:"#eac52c", Orange:"#f08326", Green:"#13814a", Blue:"#174ac8", Purple:"#753da1", Brown:"#79502f", Black:"#181b20" };
+  const color = colors[belt] || colors.White;
   return (
     <div
-      className={`h-5 w-20 rounded-md border flex overflow-hidden shadow-xs shrink-0 ${theme.bg} ${theme.border}`}
+      className={`wtx-belt h-5 w-20 rounded-md border flex overflow-hidden shadow-xs shrink-0 ${theme.bg} ${theme.border}`}
+      style={{"--belt-color":color,"--belt-sleeve":belt === "Black" ? "#bd1027" : "#141921"} as React.CSSProperties}
       title={`${belt} Belt with ${stripes} Stripes`}
     >
       <div className="flex-1" />
-      <div className={`w-7 h-full ${theme.sleeve} flex items-center justify-evenly px-0.5`}>
+      <div className={`wtx-belt-sleeve w-7 h-full ${theme.sleeve} flex items-center justify-evenly px-0.5`}>
         {Array.from({ length: Math.min(stripes, 4) }).map((_, i) => (
           <div key={i} className="w-0.5 h-3.5 bg-white rounded-xs shadow-xs" />
         ))}
@@ -1469,20 +1472,21 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       )}
 
       {/* Top Profile Header Bar (Image 3 Dark Style) */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 sm:p-6 flex flex-wrap items-center justify-between gap-4 sm:gap-5 overflow-hidden">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3.5 sm:gap-4 min-w-0 max-w-full">
+      <div className="wtx-hero wtx-profile-hero bg-zinc-900 border border-zinc-800 rounded-2xl p-4 sm:p-6 flex flex-wrap items-center justify-between gap-4 sm:gap-5 overflow-hidden">
+        <div className="flex flex-row items-center gap-3.5 sm:gap-4 min-w-0 max-w-full">
           {avatarUrl && (avatarUrl.startsWith('http') || avatarUrl.startsWith('data:')) ? (
             <img
               src={avatarUrl}
               alt={currentUser.name}
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border-2 border-red-600/50 shadow shrink-0"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-red-600/50 shadow shrink-0"
             />
           ) : (
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-zinc-950 border-2 border-red-600/50 flex items-center justify-center text-white font-black text-lg sm:text-xl shadow shrink-0">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-zinc-950 border-2 border-red-600/50 flex items-center justify-center text-white font-black text-lg sm:text-xl shadow shrink-0">
               {initials}
             </div>
           )}
           <div className="space-y-1 min-w-0 max-w-full">
+            <p className="text-xs text-zinc-200">Welcome back,</p>
             <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
               <h1 className="text-lg sm:text-xl xl:text-2xl font-black uppercase text-white tracking-wide leading-tight break-words">
                 {currentUser.name}
@@ -1511,12 +1515,13 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               <span className="text-[11px] sm:text-xs font-black uppercase px-2 py-0.5 rounded bg-red-600/15 text-red-400 border border-red-600/30 whitespace-nowrap">
                 {headerMemberTypeLabel}
               </span>
+              {showBeltRankForCurrent && <span className="inline-flex items-center gap-2 text-xs text-white"><BeltBar belt={currentUser.belt} stripes={currentUser.stripes} />{currentUser.belt} Belt</span>}
             </div>
           </div>
         </div>
 
         {/* Navigation Tabs + Edit Profile Button */}
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 max-w-full min-w-0 justify-start">
+        <div className="wtx-profile-actions flex flex-wrap items-center gap-2.5 sm:gap-3 max-w-full min-w-0 justify-start">
           <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 bg-zinc-950 border border-zinc-800 rounded-xl p-1 sm:p-1.5 max-w-full min-w-0">
             <button
               type="button"
