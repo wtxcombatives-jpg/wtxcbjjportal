@@ -653,7 +653,7 @@ export const LoginGateway: React.FC<LoginGatewayProps> = ({
         )}
 
         {cfg.noticeText && (
-          <div className="mt-5 p-3 rounded-xl bg-zinc-950/70 border border-zinc-800/80 flex items-start gap-2.5 text-left">
+          <div className="wtx-login-notice mt-5 p-3 rounded-xl bg-zinc-950/70 border border-zinc-800/80 flex items-start gap-2.5 text-left">
             <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
             <p className="text-[11px] text-zinc-400 leading-relaxed">{cfg.noticeText}</p>
           </div>
