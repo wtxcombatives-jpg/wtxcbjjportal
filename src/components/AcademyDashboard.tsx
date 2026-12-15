@@ -217,7 +217,7 @@ export const AcademyDashboard: React.FC<AcademyDashboardProps> = ({
       </div>
 
       {/* ACADEMY DASHBOARD Banner */}
-      <div className="relative overflow-hidden bg-zinc-900 border border-zinc-800 border-b-2 border-b-red-600 rounded-2xl px-6 py-5 flex items-center justify-between shadow-lg">
+      <div className="wtx-hero relative overflow-hidden bg-zinc-900 border border-zinc-800 border-b-2 border-b-red-600 rounded-2xl px-6 py-5 flex items-center justify-between shadow-lg">
         {safeBannerUrl && (
           <>
             <div
@@ -234,7 +234,7 @@ export const AcademyDashboard: React.FC<AcademyDashboardProps> = ({
         )}
         <div className="relative z-10 flex items-center justify-between w-full">
           <h1 className="text-xl sm:text-2xl font-black uppercase tracking-wider text-white">
-            ACADEMY DASHBOARD
+            Academy Dashboard
           </h1>
           <span className="px-3.5 py-1 rounded-full bg-zinc-950/90 border border-zinc-700 text-xs font-mono font-bold text-zinc-200">
             {financeMonth === '2026-12' ? 'December 2026' : 'November 2026'}
@@ -243,7 +243,7 @@ export const AcademyDashboard: React.FC<AcademyDashboardProps> = ({
       </div>
 
       {/* THIS WEEK Schedule Section */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-4">
+      <div className="wtx-calendar bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-xs font-black uppercase tracking-widest text-white">THIS WEEK</h2>
           <button
@@ -331,7 +331,7 @@ export const AcademyDashboard: React.FC<AcademyDashboardProps> = ({
       </div>
 
       {/* MONTHLY STRIPE FINANCE Card */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-5">
+      <div className="wtx-feature-card bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <CreditCard className="w-4 h-4 text-red-500" />
