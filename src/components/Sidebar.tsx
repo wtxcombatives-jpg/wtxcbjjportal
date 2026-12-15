@@ -149,7 +149,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const configuredStaffMenu = portalConfig.menuConfig.staffMenu;
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-zinc-900 border-r border-zinc-800 w-64 select-none">
+    <div className="wtx-sidebar flex flex-col h-full bg-zinc-900 border-r border-zinc-800 w-64 select-none">
       {/* Brand Header */}
       <div className="h-16 px-5 flex items-center justify-between border-b border-zinc-800 shrink-0">
         <div
@@ -302,7 +302,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     waiverGateLocked
                       ? 'text-zinc-600 opacity-45 cursor-not-allowed'
                       : isActive
-                      ? 'bg-zinc-800 text-white border border-red-600/50 shadow-sm'
+                      ? 'bg-red-600 text-white border border-red-600/50 shadow-sm'
                       : 'text-zinc-300 hover:text-white hover:bg-zinc-800/70'
                   }`}
                 >
