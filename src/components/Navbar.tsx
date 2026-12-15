@@ -51,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const isPrivileged = currentUser.role === 'coach' || currentUser.role === 'admin';
 
   return (
-    <header className="bg-zinc-900/95 backdrop-blur-md border-b border-zinc-800 sticky top-0 z-20 h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+    <header className="wtx-topbar bg-zinc-900/95 backdrop-blur-md border-b border-zinc-800 sticky top-0 z-20 h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
       {/* Left: Mobile Sidebar Toggle + Current Section Indicator */}
       <div className="flex items-center gap-3 min-w-0">
         <button
@@ -63,8 +63,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           <Menu className="w-5 h-5" />
         </button>
 
-        <div className="flex items-center gap-2.5 truncate">
-          <span className="text-xs sm:text-sm font-black uppercase tracking-wider text-white truncate">
+        <div className="min-w-0"><div className="wtx-brand">{portalConfig?.menuLogoUrl && <img src={portalConfig.menuLogoUrl} alt="WTXC academy patch" />}<div><div className="wtx-wordmark">WTXC <strong>BJJ</strong></div><div className="wtx-motto">TRAIN · FIGHT · SURVIVE</div></div></div><div className="flex items-center gap-2.5 min-w-0">
+          <span className="wtx-section-label text-[11px] sm:text-xs text-white truncate">
             {TAB_LABELS[activeTab] || 'Academy Portal'}
           </span>
           {waiverGateLocked && (
@@ -95,6 +95,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
+      </div>
       {/* Right: Install App, Profile Info & Direct Logout */}
       <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
         <PWAInstallButton
