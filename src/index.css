@@ -1,25 +1,67 @@
 @import "tailwindcss";
 
-/* Custom Scrollbars: dark gray track, slightly lighter gray thumb */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #3f3f46 #18181b;
+/* WTXC preview: presentation only. Preserve semantic status and belt colors. */
+:root {
+  color-scheme: light;
+  --wtx-navy: #0b2452;
+  --wtx-red: #c9102c;
+  --wtx-blue: #1752a4;
+  --wtx-ink: #14243d;
+  --wtx-muted: #52637a;
+  --wtx-page: #f1f4f8;
+  --wtx-border: #dce4ef;
 }
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #18181b; /* dark gray */
-}
-
-::-webkit-scrollbar-thumb {
-  background: #3f3f46; /* slightly lighter gray */
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #52525b;
+html, body, #root { background: var(--wtx-page); color: var(--wtx-ink); }
+body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+* { scrollbar-width: thin; scrollbar-color: #91a4be #e8edf4; }
+:focus-visible { outline: 3px solid #397bd5; outline-offset: 3px; }
+#root .bg-black, #root .bg-zinc-950 { background-color: var(--wtx-page); }
+#root :is(.bg-zinc-900,[class~="bg-zinc-900/95"],[class~="bg-zinc-900/80"]) { background-color: #fff; }
+#root :is(.bg-zinc-800,[class~="bg-zinc-800/90"],[class~="bg-zinc-800/80"],[class~="bg-zinc-800/70"]) { background-color: #e9eff7; }
+#root :is(.bg-zinc-700,[class~="bg-zinc-950/40"],[class~="bg-zinc-950/60"],[class~="bg-zinc-950/90"]) { background-color: #e1e9f4; }
+#root :is(.border-zinc-800,.border-zinc-700,.border-zinc-600,[class~="border-zinc-800/80"],[class~="border-zinc-700/80"],[class~="border-zinc-800/90"],[class~="border-zinc-700/60"]) { border-color: var(--wtx-border); }
+#root :is(.text-white,.text-zinc-100,.text-zinc-200,.text-zinc-300) { color: var(--wtx-ink); }
+#root :is(.text-zinc-400,.text-zinc-500,.text-zinc-600) { color: var(--wtx-muted); }
+#root :is(.text-red-200,.text-red-300,.text-red-400,.text-red-500) { color: #a91428; }
+#root :is(.text-blue-200,.text-blue-300,.text-blue-400) { color: #174c96; }
+#root :is(.text-emerald-200,.text-emerald-300,.text-emerald-400,.text-green-400) { color: #08734c; }
+#root :is(.text-amber-200,.text-amber-300,.text-amber-400,.text-yellow-400) { color: #855000; }
+#root :is(.text-purple-300,.text-purple-400) { color: #6936a0; }
+#root :is(.text-cyan-300,.text-cyan-400) { color: #12647a; }
+#root :is(.bg-red-600,.bg-red-500,.bg-blue-600,.bg-blue-500,.bg-emerald-600,.bg-green-600,.bg-purple-600,.bg-indigo-600) { color: white; }
+#root :is(.bg-red-600,.bg-red-500,.bg-blue-600,.bg-blue-500,.bg-emerald-600,.bg-green-600,.bg-purple-600,.bg-indigo-600) .text-white { color: white; }
+#root .bg-red-600 { background-color: var(--wtx-red); }
+#root .bg-blue-600 { background-color: var(--wtx-blue); }
+#root :is([class~="hover:bg-zinc-800"],[class~="hover:bg-zinc-700"],[class~="hover:bg-zinc-800/80"]):hover { background-color: #dce7f5; }
+#root [class~="hover:text-white"]:hover { color: var(--wtx-navy); }
+#root :is(.bg-red-600,.bg-blue-600)[class~="hover:text-white"]:hover { color: white; }
+#root :is(input,select,textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]) { color: var(--wtx-ink); }
+#root :is(input,textarea)::placeholder { color: #697b93; opacity: 1; }
+#root header { box-shadow: 0 3px 12px #0b24520d; border-top: 4px solid var(--wtx-navy); border-bottom: 2px solid var(--wtx-red); }
+#root nav button { min-height: 40px; }
+#root nav button:hover { background-color: #e6eef9; }
+#root main { min-width: 0; }
+#root main :is(h1,h2) { letter-spacing: .025em; }
+#root main h1 { color: var(--wtx-navy); font-weight: 900; }
+#root main h1::after { content: ""; display: block; width: 42px; height: 3px; margin-top: 7px; border-radius: 2px; background: linear-gradient(90deg,var(--wtx-red) 0 58%,var(--wtx-blue) 58%); }
+#root main :is(.rounded-2xl,.rounded-3xl).border { box-shadow: 0 3px 14px #0b245209; }
+#root main .bg-gradient-to-br { background-image: linear-gradient(125deg,#fff 15%,#edf3fc 100%); }
+#root main .bg-gradient-to-br.from-zinc-900.via-zinc-950 { background-image: linear-gradient(140deg,#153a70,#0b2452); }
+#root main .relative.overflow-hidden.border-b-red-600 { background-color: var(--wtx-navy); min-height: 100px; }
+#root main .relative.overflow-hidden.border-b-red-600 :is(h1,.text-white,.text-zinc-200) { color: #fff; }
+#root main .relative.overflow-hidden.border-b-red-600 [class~="bg-zinc-950/90"] { background-color: #193c70; border-color: #6685b5; }
+#root main .relative.overflow-hidden.border-b-red-600 .bg-gradient-to-r { background-image: linear-gradient(90deg,#0b2452dc,#0b245244,transparent); }
+/* Calendar: navy frame with legible light day cells, no page-level overflow. */
+#root main .bg-zinc-900:has(> .grid.grid-cols-7) { background: var(--wtx-navy); border-color: #193b70; }
+#root main .bg-zinc-900:has(> .grid.grid-cols-7) > :is(.flex,.grid):not(:has(> .group\\/cell)) > :is(h2,div) { color: #e4ecfa; }
+#root main .bg-zinc-900:has(> .grid.grid-cols-7) > .grid.grid-cols-7 > [class*="group/cell"] { background: #f8fafc; color: var(--wtx-ink); min-width: 0; }
+#root main .bg-zinc-900:has(> .grid.grid-cols-7) > .grid.grid-cols-7 > [class*="group/cell"] :is(.text-zinc-300,.text-zinc-400,.text-zinc-500) { color: var(--wtx-muted); }
+#root img { max-width: 100%; }
+@media (max-width: 640px) {
+  #root header { gap: .5rem; }
+  #root main .bg-zinc-900:has(> .grid.grid-cols-7) { padding: .65rem; }
+  #root main .bg-zinc-900:has(> .grid.grid-cols-7) > .grid.grid-cols-7 { gap: .2rem; }
+  #root main .bg-zinc-900:has(> .grid.grid-cols-7) > .grid.grid-cols-7 > div { padding: .2rem; min-width: 0; overflow-wrap: anywhere; }
+  #root main table { min-width: max-content; }
+  #root main :is(.overflow-x-auto,.overflow-auto) { max-width: 100%; }
 }
