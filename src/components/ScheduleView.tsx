@@ -682,7 +682,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
       )}
 
       {/* Top Header & Actions */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="wtx-hero flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
             {calendarVerification?.linked && calendarVerification?.writable ? (
@@ -771,7 +771,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
       </div>
 
       {viewMode === 'calendar' ? (
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-6 shadow-sm">
+        <div className="wtx-calendar bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-6 shadow-sm">
           {/* Month Header */}
           <div className="flex items-center justify-between">
             <button
@@ -798,7 +798,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
           </div>
 
           {/* Weekday Headers */}
-          <div className="grid grid-cols-7 gap-2 text-center text-xs font-mono font-black text-zinc-400 uppercase tracking-widest pb-2 border-b border-zinc-800">
+          <div className="wtx-weekdays grid grid-cols-7 gap-2 text-center text-xs font-mono font-black text-zinc-400 uppercase tracking-widest pb-2 border-b border-zinc-800">
             <div>Mon</div>
             <div>Tue</div>
             <div>Wed</div>
